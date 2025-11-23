@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# Advanced React Patterns & Best Practices
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+This repository serves as an educational resource for mastering advanced React 18+ features, performance optimization techniques, and strict code quality standards. It demonstrates real-world patterns for building scalable, high-performance applications.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Key Topics
 
-## React Compiler
+### ⚡ Concurrency & Suspense
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Suspense Data Fetching**: Implementing "Render-as-you-fetch" patterns.
+- **useTransition**: Managing non-urgent state updates to keep the UI responsive.
+- **useDeferredValue**: Deferring re-renders for heavy UI updates.
 
-## Expanding the ESLint configuration
+### 🔄 State Management
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **useSyncExternalStore**: Tearing-free integration with external mutable sources.
+- **Context API Optimization**: Preventing unnecessary re-renders with split contexts.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 🚀 Performance
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Render Optimization**: Techniques to minimize commit phases.
+- **Memoization**: Strategic use of `useMemo` and `useCallback`.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 🛡️ Code Quality
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Strict TypeScript**: No `any`, explicit interfaces for all props.
+- **Lint-First Workflow**: Comprehensive ESLint configuration including `react-compiler` and `react-hooks` rules.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Project Structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `src/pages/advanced/`: Core educational examples (Concurrency, Effects, Performance).
+- `docs/`: Technical guides, retrospectives, and linting rules.
+- `specs/`: Project specifications and audit reports.
+
+## Getting Started
+
+1. **Install dependencies**:
+
+   ```bash
+   pnpm install
+   ```
+
+2. **Start the development server**:
+   ```bash
+   pnpm dev
+   ```
+
+## Linting
+
+We enforce a "Lint-First" development philosophy. Run the linter to ensure code quality:
+
+```bash
+pnpm lint
 ```
