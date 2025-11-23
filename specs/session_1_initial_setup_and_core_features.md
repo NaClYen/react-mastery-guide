@@ -6,7 +6,7 @@ Establish the foundation for an interactive React learning project and implement
 ## Milestones Achieved
 
 ### 1. Project Initialization & Architecture
-- **Tech Stack**: Initialized project with Vite, React 19, TypeScript, and Tailwind CSS v4.
+- **Tech Stack**: Initialized project with Vite, React 18.3, TypeScript, and Tailwind CSS v4.
 - **Package Management**: Used `pnpm` for efficient dependency handling.
 - **Routing**: Configured `react-router-dom` for navigation between learning modules.
 - **Layout**: Created a responsive shell with sidebar navigation (`Layout.tsx`).
@@ -37,6 +37,10 @@ Implemented a comprehensive set of interactive examples:
 - **Tailwind CSS v4**: Successfully integrated the latest alpha version of Tailwind.
 - **Code Quality**: All examples are typed with TypeScript and follow modern React best practices.
 - **Developer Experience**: Added detailed comments in code examples to explain "Why" certain patterns are used.
+
+## Scope Limitations
+- **Excluded Hooks**: `useLayoutEffect` and `useInsertionEffect` are currently excluded as they are rarely used in typical application code.
+- **External Stores**: `useSyncExternalStore` is mentioned in planning but not yet implemented in this session.
 
 ## Next Steps
 - Explore adding interactive quizzes.
