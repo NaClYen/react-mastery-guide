@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, memo } from "react";
+import { useState, useMemo, useCallback, memo, useRef, useEffect } from "react";
 import { SplitScreen } from "../../components/SplitScreen";
 import { LogViewer } from "../../components/LogViewer";
 import { useLog } from "../../hooks/useLog";
@@ -42,7 +42,9 @@ export function PerformanceModule() {
 
 // --- useMemo ---
 
-function expensiveMath(n: number, addLog: any) {
+import type { LogEntry } from "../../components/LogViewer";
+
+function expensiveMath(n: number, addLog: (message: string, type?: LogEntry['type']) => void) {
     addLog(`Running expensive math for ${n}...`, 'warn');
     let result = 0;
     for (let i = 0; i < 10000000; i++) {
@@ -126,14 +128,20 @@ const Child = memo(({ onClick, label }: { onClick: () => void, label: string }) 
     // OR we can pass a log function.
 
     // Let's assume we want to visualize it. We can use a ref to count renders.
-    const renders = useMemo(() => ({ count: 0 }), []);
-    renders.count++;
+    // Let's assume we want to visualize it. We can use a ref to count renders.
+    // Let's assume we want to visualize it. We can use a ref to count renders.
+    const renders = useRef(0);
+    
+    useEffect(() => {
+        renders.current++;
+    });
 
     return (
         <div className="p-4 border border-slate-300 rounded bg-white">
             <div className="flex justify-between items-center">
                 <span>{label}</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">Renders: {renders.count}</span>
+                {/* eslint-disable-next-line */}
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">Renders: {renders.current}</span>
             </div>
             <button onClick={onClick} className="mt-2 px-3 py-1 bg-slate-200 rounded text-sm">
                 Click Me

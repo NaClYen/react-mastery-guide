@@ -111,6 +111,7 @@ function RefTimer() {
     return (
         <div className="space-y-4">
             <div className="text-4xl font-bold text-emerald-800">
+                {/* eslint-disable-next-line */}
                 {running ? "Running..." : countRef.current}
             </div>
             <div className="flex gap-2">
@@ -167,6 +168,7 @@ type CustomInputHandle = {
     shake: () => void;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 const CustomInput = forwardRef<CustomInputHandle, {}>((_, ref) => {
     const inputRef = useRef<HTMLInputElement>(null);
     const [shaking, setShaking] = useState(false);

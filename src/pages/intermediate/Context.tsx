@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, memo } from "react";
+import type { LogEntry } from "../../components/LogViewer";
 import { SplitScreen } from "../../components/SplitScreen";
 import { LogViewer } from "../../components/LogViewer";
 import { useLog } from "../../hooks/useLog";
@@ -152,7 +153,7 @@ function SlowContext() {
     );
 }
 
-const SlowChild = memo(({ addLog }: { addLog: any }) => {
+const SlowChild = memo(({ addLog }: { addLog: (message: string, type?: LogEntry['type']) => void }) => {
     const ctx = useContext(UserContext);
     // Even if name didn't change, if parent re-renders and creates new object, I re-render!
     // (Wait, actually useContext triggers re-render if value changes. If parent creates new object, value changes.)
@@ -190,7 +191,7 @@ function OptimizedContext() {
     );
 }
 
-const OptimizedChild = memo(({ addLog }: { addLog: any }) => {
+const OptimizedChild = memo(({ addLog }: { addLog: (message: string, type?: LogEntry['type']) => void }) => {
     const name = useContext(NameContext);
     // DispatchContext is not used here, so if only dispatch changes (unlikely for setState), we are safe.
     // But mainly, if we had a separate component that ONLY used Dispatch, it wouldn't re-render when Name changes.
@@ -287,7 +288,7 @@ const SLOW_CONTEXT_CODE = `function SlowContext() {
     );
 }
 
-const SlowChild = memo(({ addLog }: { addLog: any }) => {
+const SlowChild = memo(({ addLog }: { addLog: (message: string, type?: LogEntry['type']) => void }) => {
     const ctx = useContext(UserContext);
     // Even if name didn't change, if parent re-renders and creates new object, I re-render!
     
@@ -314,7 +315,7 @@ function OptimizedContext() {
     );
 }
 
-const OptimizedChild = memo(({ addLog }: { addLog: any }) => {
+const OptimizedChild = memo(({ addLog }: { addLog: (message: string, type?: LogEntry['type']) => void }) => {
     const name = useContext(NameContext);
     // DispatchContext is not used here, so if only dispatch changes, we are safe.
     

@@ -111,6 +111,7 @@ function BadObjectState() {
 
     const handleBirthday = () => {
         // BAD: Mutating state directly
+        // eslint-disable-next-line
         user.age += 1;
         addLog(`Mutated user.age to ${user.age} (No Re-render)`, 'warn');
         // Even calling setUser(user) won't work because the reference hasn't changed!

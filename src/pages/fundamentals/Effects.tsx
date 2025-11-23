@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { LogEntry } from "../../components/LogViewer";
 import { SplitScreen } from "../../components/SplitScreen";
 import { LogViewer } from "../../components/LogViewer";
 import { useLog } from "../../hooks/useLog";
@@ -54,6 +55,7 @@ function InfiniteLoopEffect() {
         }, 1000);
 
         return () => clearInterval(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []); // Empty dependency array means 'count' inside is always 0
 
     return (
@@ -86,7 +88,7 @@ function CorrectDependencyEffect() {
         }, 1000);
 
         return () => clearInterval(timer);
-    }, [count]); // Restart interval when count changes
+    }, [count, addLog]); // Restart interval when count changes
 
     return (
         <div className="space-y-4">
@@ -120,7 +122,7 @@ function NoCleanupEffect() {
     );
 }
 
-function NoCleanupChild({ addLog }: { logs: any, addLog: any }) {
+function NoCleanupChild({ addLog }: { logs: LogEntry[], addLog: (message: string, type?: LogEntry['type']) => void }) {
     useEffect(() => {
         addLog("Component Mounted", 'info');
 
@@ -132,6 +134,7 @@ function NoCleanupChild({ addLog }: { logs: any, addLog: any }) {
         window.addEventListener('mousemove', handleMove);
 
         // BAD: No cleanup function returned
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     return <div className="p-4 bg-red-50 text-red-800 rounded">I attach a global listener but don't remove it! Check console.</div>;
@@ -155,7 +158,7 @@ function CleanupEffect() {
     );
 }
 
-function CleanupChild({ addLog }: { logs: any, addLog: any }) {
+function CleanupChild({ addLog }: { logs: LogEntry[], addLog: (message: string, type?: LogEntry['type']) => void }) {
     useEffect(() => {
         addLog("Component Mounted", 'info');
 
@@ -170,7 +173,7 @@ function CleanupChild({ addLog }: { logs: any, addLog: any }) {
             window.removeEventListener('mousemove', handleMove);
             addLog("Component Unmounted & Cleaned up", 'info');
         };
-    }, []);
+    }, [addLog]);
 
     return <div className="p-4 bg-emerald-50 text-emerald-800 rounded">I clean up after myself.</div>;
 }

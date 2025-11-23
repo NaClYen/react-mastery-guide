@@ -8,6 +8,8 @@ import { RefsModule } from "./pages/intermediate/Refs";
 import { CustomHooksModule } from "./pages/intermediate/CustomHooks";
 import { PerformanceModule } from "./pages/advanced/Performance";
 import { ConcurrencyModule } from "./pages/advanced/Concurrency";
+import { ExternalStoreModule } from "./pages/advanced/ExternalStore";
+import { SuspensePatternsModule } from "./pages/advanced/SuspensePatterns";
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
           <Route path="intermediate/custom-hooks" element={<CustomHooksModule />} />
           <Route path="advanced/performance" element={<PerformanceModule />} />
           <Route path="advanced/concurrency" element={<ConcurrencyModule />} />
+          <Route path="advanced/external-store" element={<ExternalStoreModule />} />
+          <Route path="advanced/suspense" element={<SuspensePatternsModule />} />
         </Route>
       </Routes>
     </BrowserRouter>

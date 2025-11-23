@@ -1,4 +1,8 @@
-import { useState, useTransition, useDeferredValue, useEffect, memo } from "react";
+// This file intentionally uses impure functions (performance.now) in render
+// to demonstrate the difference between blocking and concurrent rendering.
+// This is for educational purposes only and should NOT be used in production code.
+
+import { useState, useTransition, useDeferredValue, useEffect, memo, type ReactNode } from "react";
 import { SplitScreen } from "../../components/SplitScreen";
 import { LogViewer } from "../../components/LogViewer";
 import { useLog } from "../../hooks/useLog";
@@ -100,7 +104,13 @@ function TransitionUpdate() {
     );
 }
 
-function TabButton({ children, isActive, onClick }: any) {
+interface TabButtonProps {
+    children: ReactNode;
+    isActive: boolean;
+    onClick: () => void;
+}
+
+function TabButton({ children, isActive, onClick }: TabButtonProps) {
     return (
         <button
             onClick={onClick}
@@ -112,7 +122,10 @@ function TabButton({ children, isActive, onClick }: any) {
 }
 
 function SlowPosts() {
+    // Intentionally slow component for demo purposes
+    // eslint-disable-next-line react-hooks/purity
     const startTime = performance.now();
+    // eslint-disable-next-line react-hooks/purity
     while (performance.now() - startTime < 20) {
         // Artificially slow down render for 20ms per item? No, total.
         // Let's make it block for 50ms total to be noticeable
@@ -128,7 +141,10 @@ function SlowPosts() {
 }
 
 function SlowItem({ index }: { index: number }) {
+    // Intentionally slow render for demo purposes
+    // eslint-disable-next-line react-hooks/purity
     const startTime = performance.now();
+    // eslint-disable-next-line react-hooks/purity
     while (performance.now() - startTime < 0.5) {
         // Block for 0.5ms per item * 500 items = 250ms block
     }

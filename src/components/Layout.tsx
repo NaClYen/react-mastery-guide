@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { cn } from "../lib/utils";
-import { BookOpen, Layers, Zap, Box, Layout as LayoutIcon, Activity } from "lucide-react";
+import { BookOpen, Layers, Zap, Box, Layout as LayoutIcon, Activity, Database, Loader } from "lucide-react";
 
 const NAV_ITEMS = [
     { path: "/", label: "Introduction", icon: BookOpen },
@@ -11,6 +11,8 @@ const NAV_ITEMS = [
     { path: "/intermediate/custom-hooks", label: "Custom Hooks", icon: Zap },
     { path: "/advanced/performance", label: "Performance", icon: Activity },
     { path: "/advanced/concurrency", label: "React 18 Concurrency", icon: LayoutIcon },
+    { path: "/advanced/external-store", label: "External Stores", icon: Database },
+    { path: "/advanced/suspense", label: "Suspense & Data", icon: Loader },
 ];
 
 export function Layout() {
