@@ -1,7 +1,8 @@
-import { useState, useEffect, useDebugValue } from "react";
+import { useState, useEffect } from "react";
 import { SplitScreen } from "../../components/SplitScreen";
 import { LogViewer } from "../../components/LogViewer";
 import { useLog } from "../../hooks/useLog";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 
 export function CustomHooksModule() {
     return (
@@ -23,28 +24,6 @@ export function CustomHooksModule() {
             />
         </div>
     );
-}
-
-// --- Custom Hook with Debug Value ---
-
-function useOnlineStatus() {
-    const [isOnline, setIsOnline] = useState(navigator.onLine);
-
-    useEffect(() => {
-        const handleOnline = () => setIsOnline(true);
-        const handleOffline = () => setIsOnline(false);
-        window.addEventListener('online', handleOnline);
-        window.addEventListener('offline', handleOffline);
-        return () => {
-            window.removeEventListener('online', handleOnline);
-            window.removeEventListener('offline', handleOffline);
-        };
-    }, []);
-
-    // Shows up in React DevTools!
-    useDebugValue(isOnline ? 'Online' : 'Offline');
-
-    return isOnline;
 }
 
 // --- Components ---

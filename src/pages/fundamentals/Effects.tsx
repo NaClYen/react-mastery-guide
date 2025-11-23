@@ -75,9 +75,11 @@ function CorrectDependencyEffect() {
     const [count, setCount] = useState(0);
 
     useEffect(() => {
-        // GOOD: We want the effect to restart when 'count' changes? 
-        // Actually for intervals, we often want to use a ref or functional update to avoid restarting the interval.
-        // But to demonstrate dependency correctness:
+        // GOOD: We include 'count' in the dependency array because we use it inside the effect.
+        // This ensures the effect re-runs whenever 'count' changes, keeping the closure fresh.
+
+        // Note: For intervals specifically, you might often use a ref or functional update (setCount(c => c + 1)) 
+        // to avoid resetting the timer on every change. But here, we are demonstrating how dependency arrays work.
 
         const timer = setInterval(() => {
             addLog(`Interval tick. Count is: ${count} (Fresh)`, 'render');
